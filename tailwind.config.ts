@@ -11,6 +11,11 @@ const config: Config = {
     extend: {
       colors: {
         navy: '#000080',
+        ink: {
+          DEFAULT: '#0b0b12',
+          800: '#14141d',
+          700: '#1c1c28',
+        },
         background: 'hsl(var(--background))',
         foreground: 'hsl(var(--foreground))',
         card: {
@@ -60,6 +65,10 @@ const config: Config = {
         lg: '1.125rem',
         xl: '1.25rem',
         '2xl': '1.5rem',
+      },
+      fontFamily: {
+        sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
+        display: ['var(--font-display)', 'Georgia', 'serif'],
       },
       gridTemplateColumns: {
         'auto-fit': 'repeat(auto-fit, minmax(250px, 1fr))',

@@ -3,14 +3,24 @@ type DrinkInstructionsProps = {
 };
 
 export function DrinkInstructions({ instructions }: DrinkInstructionsProps) {
+  const steps = instructions
+    .split(/(?<=[.!?])\s+/)
+    .map(step => step.trim())
+    .filter(Boolean);
+
   return (
-    <div className='bg-white/5 backdrop-blur-sm rounded-2xl p-6 border border-white/10'>
-      <h2 className='text-2xl font-semibold mb-6 flex items-center gap-2'>
-        <span className='text-yellow-400'>Instructions</span>
-      </h2>
-      <div className='prose prose-invert max-w-none'>
-        <p className='text-gray-300 leading-relaxed text-lg'>{instructions}</p>
-      </div>
-    </div>
+    <section className='glass rounded-3xl p-6 md:p-8'>
+      <h2 className='mb-6 font-display text-2xl text-white'>Method</h2>
+      <ol className='space-y-5'>
+        {steps.map((step, index) => (
+          <li key={index} className='flex gap-4'>
+            <span className='flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full border border-amber-400/40 text-xs font-medium text-amber-300'>
+              {index + 1}
+            </span>
+            <p className='pt-0.5 leading-relaxed text-gray-300'>{step}</p>
+          </li>
+        ))}
+      </ol>
+    </section>
   );
 }

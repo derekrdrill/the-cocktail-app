@@ -5,6 +5,7 @@ import { useMemo } from 'react';
 import { useCocktailData } from '@/hooks/useCocktailData';
 import { useCocktailVideoData } from '@/hooks/useCocktailVideoData';
 import { Header } from '@/app/_components/Header';
+import { PageShell } from '@/app/_components/PageShell';
 import { LoadingState } from '@/app/_components/LoadingState';
 import { ErrorState } from '@/app/_components/ErrorState';
 import { VideoPlayer } from '@/app/_components/VideoPlayer';
@@ -34,22 +35,22 @@ export default function DrinkPage() {
 
   if (isLoading) {
     return (
-      <main className='min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white'>
+      <PageShell>
         <Header />
         <LoadingState message='Loading drink details...' />
-      </main>
+      </PageShell>
     );
   }
 
   if (error || !drinkDetails) {
     return (
-      <main className='min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white'>
+      <PageShell>
         <Header />
         <ErrorState
           title='Drink Not Found'
           message="We couldn't find the drink you're looking for. Please try another one."
         />
-      </main>
+      </PageShell>
     );
   }
 
@@ -62,7 +63,7 @@ export default function DrinkPage() {
     .filter((ing): ing is { name: string; measure: string | null } => ing.name !== null);
 
   return (
-    <main className='min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white'>
+    <PageShell>
       <Header />
       <DrinkHero
         drinkName={drinkDetails.strDrink}
@@ -71,12 +72,12 @@ export default function DrinkPage() {
         alcoholic={drinkDetails.strAlcoholic || 'Alcoholic'}
         difficulty={drinkDetails.difficulty}
       />
-      <div className='container mx-auto max-w-[2000px] px-8 py-8'>
-        <div className='space-y-6'>
+      <div className='container mx-auto max-w-6xl px-6 pb-24'>
+        <div className='grid gap-6 lg:grid-cols-[2fr_3fr]'>
           <DrinkIngredients ingredients={ingredients} />
           <DrinkInstructions instructions={drinkDetails.strInstructions} />
         </div>
       </div>
-    </main>
+    </PageShell>
   );
 }

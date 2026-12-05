@@ -38,7 +38,7 @@ export function Tooltip({ children, title, content }: TooltipProps) {
       {isVisible && (
         <div
           ref={tooltipRef}
-          className='absolute z-50 min-w-[200px] max-w-[300px] bg-gray-900 text-white px-3 py-2 rounded-lg shadow-lg text-sm'
+          className='absolute z-50 min-w-[200px] max-w-[300px] bg-ink-800 border border-white/10 text-white px-3 py-2 rounded-xl shadow-2xl text-sm'
           style={{
             top: 'calc(100% + 8px)',
             left: '50%',
@@ -46,7 +46,7 @@ export function Tooltip({ children, title, content }: TooltipProps) {
           }}
         >
           <div
-            className='absolute w-2 h-2 bg-gray-900 rotate-45'
+            className='absolute w-2 h-2 bg-ink-800 border-l border-t border-white/10 rotate-45'
             style={{
               top: '-4px',
               left: '50%',

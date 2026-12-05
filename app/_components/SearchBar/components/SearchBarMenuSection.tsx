@@ -53,15 +53,13 @@ export function SearchBarMenuSection({
   };
 
   return (
-    <div className='border-b border-gray-100 p-2'>
-      {searchType === 'All' && (
-        <div className='font-medium px-2 py-1.5 text-gray-500 text-sm'>{title}</div>
-      )}
+    <div className='border-b border-white/5 p-1 last:border-b-0'>
+      {searchType === 'All' && <div className='eyebrow px-3 pt-2 pb-1'>{title}</div>}
       {items.map(item => (
         <button
           key={`${type}-${item}`}
           onClick={() => handleSelection(item)}
-          className='hover:bg-gray-50 px-4 py-2 text-black text-left text-sm w-full'
+          className='w-full rounded-lg px-3 py-2 text-left text-sm text-gray-200 transition-colors hover:bg-white/5 hover:text-white'
         >
           {item}
         </button>

@@ -31,7 +31,7 @@ export function SearchBarMenu() {
     (shouldShowSection('ingredient') && results.ingredients.length > 0);
 
   return (
-    <div className='absolute bg-white border border-t-0 left-0 max-h-96 mt-1 overflow-auto rounded-b-lg shadow-lg top-full w-full z-50'>
+    <div className='absolute left-0 top-full z-50 mt-2 max-h-96 w-full overflow-auto rounded-2xl border border-white/10 bg-ink-800/95 p-1 shadow-2xl backdrop-blur-xl scrollbar-thin scrollbar-thumb-white/10 scrollbar-track-transparent'>
       {!hasResults ? (
         <div className='p-4 text-center text-gray-500 text-sm'>No results found.</div>
       ) : (

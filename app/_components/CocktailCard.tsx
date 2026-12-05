@@ -25,31 +25,33 @@ export function CocktailCard({ cocktail }: CocktailCardProps) {
   };
 
   return (
-    <Link href={drinkUrl} className='block h-full' onClick={handleCocktailCardClick}>
-      <div className='h-full flex flex-col bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 hover:border-gray-600 hover:scale-105 hover:shadow-[0_0_15px_rgba(255,255,255,0.1)] rounded-lg p-4 transition-all duration-300 ease-in-out'>
-        <div className='relative flex-shrink-0'>
+    <Link
+      href={drinkUrl}
+      className='focus-ring group block h-full rounded-2xl'
+      onClick={handleCocktailCardClick}
+    >
+      <article className='glass flex h-full flex-col overflow-hidden rounded-2xl transition-all duration-300 group-hover:-translate-y-1 group-hover:border-white/20 group-hover:shadow-[0_20px_50px_-20px_rgba(0,0,0,0.8)]'>
+        <div className='relative aspect-[4/5] overflow-hidden'>
           <img
             src={cocktail.strDrinkThumb}
             alt={cocktail.strDrink}
-            className='w-full h-48 object-cover rounded-lg mb-4'
+            loading='lazy'
+            className='h-full w-full object-cover transition-transform duration-700 group-hover:scale-105'
           />
-          <div className='absolute right-2 top-2'>
+          <div className='absolute inset-0 bg-gradient-to-t from-ink via-ink/60 via-25% to-transparent to-60%' />
+          <div className='absolute right-3 top-3'>
             <DifficultyChip difficulty={cocktail.difficulty} />
           </div>
-        </div>
-        <div className='flex flex-col flex-grow'>
-          <h2 className='text-xl font-semibold mb-2 text-white'>{cocktail.strDrink}</h2>
-          <div className='mb-2'>
-            <span className='text-sm text-gray-400'>Glass: </span>
-            <span className='text-sm text-white'>{cocktail.strGlass}</span>
+          <div className='absolute inset-x-0 bottom-0 p-5'>
+            <h3 className='font-display text-2xl leading-tight text-white'>{cocktail.strDrink}</h3>
+            <p className='mt-1.5 text-sm text-gray-300'>
+              {cocktail.strGlass}
+              <span className='mx-2 text-gray-500'>·</span>
+              {ingredientCount} ingredients
+            </p>
           </div>
-          <div className='mb-3'>
-            <span className='text-sm text-gray-400'>Ingredients: </span>
-            <span className='text-sm text-white'>{ingredientCount}</span>
-          </div>
-          <p className='text-gray-400 text-sm line-clamp-3 mt-auto'>{cocktail.strInstructions}</p>
         </div>
-      </div>
+      </article>
     </Link>
   );
 }

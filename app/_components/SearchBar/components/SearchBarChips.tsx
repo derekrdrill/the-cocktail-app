@@ -74,7 +74,7 @@ export function SearchBarChips() {
               {hiddenSelections.map(selection => (
                 <li
                   key={`${selection.type}-${selection.value}`}
-                  className='flex items-center justify-between gap-2 py-1 px-1 hover:bg-gray-100 hover:text-black text-white rounded transition-colors'
+                  className='flex items-center justify-between gap-2 py-1 px-1 hover:bg-white/5 text-white rounded transition-colors'
                 >
                   <span className='text-sm'>{selection.value}</span>
                   <button
@@ -82,7 +82,7 @@ export function SearchBarChips() {
                       e.stopPropagation();
                       handleRemoveSelection(selection);
                     }}
-                    className='p-1 hover:bg-gray-200 rounded-full transition-colors'
+                    className='p-1 hover:bg-white/10 rounded-full transition-colors'
                     title='Remove selection'
                   >
                     <X className='h-3 w-3' />
@@ -94,7 +94,7 @@ export function SearchBarChips() {
         }
       >
         <div
-          className='bg-gray-100 border border-gray-200 flex h-6 items-center px-2 rounded-full text-gray-600 text-sm cursor-pointer hover:bg-gray-200 transition-colors'
+          className='flex h-7 cursor-pointer items-center rounded-full border border-white/10 bg-white/5 px-3 text-sm text-gray-300 transition-colors hover:bg-white/10'
           title='Click to see more ingredients'
         >
           +{remainingCount}

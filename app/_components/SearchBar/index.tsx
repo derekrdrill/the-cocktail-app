@@ -3,7 +3,7 @@
 import classNames from 'classnames';
 import { useRef, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { Search, X } from 'lucide-react';
+import { Search } from 'lucide-react';
 
 import { useCocktailStore } from '@/store';
 import { SearchBarMenu } from './components/SearchBarMenu';
@@ -79,74 +79,54 @@ export function SearchBar({ isHeader }: SearchBarProps) {
   }, [searchType, searchQuery, selections, isSearchTypeMenuOpen]);
 
   return (
-    <div className='container max-w-4xl mx-auto py-8 relative z-50' ref={searchBarRef}>
-      <div
-        className={classNames('flex flex-col gap-2 relative lg:flex-row', {
-          // 'lg:flex-row': !isHeader,
-        })}
-      >
-        {/* Container for Search Bar and Selections (always flex-col) */}
-        <div className='flex flex-col flex-grow'>
-          {/* Main Search Bar */}
-          <div
-            className={classNames(
-              'bg-white border flex items-center shadow-md text-black w-full relative',
-              {
-                'rounded-lg': !hasSelections,
-                'rounded-t-lg': hasSelections,
-              },
-            )}
-          >
-            <SearchBarFilter />
-            <input
-              className={classNames('bg-transparent flex-1 h-12 min-w-[200px] outline-none px-4', {
-                'rounded-b-none': isSearchMenuOpen,
-              })}
-              onChange={e => setSearchQuery(e.target.value)}
-              onClick={() => setIsSearchMenuOpen(true)}
-              placeholder={getPlaceholder()}
-              value={searchQuery}
-            />
-
-            {isSearchMenuOpen && !isSearchTypeMenuOpen && <SearchBarMenu />}
+    <div
+      className={classNames('container max-w-3xl mx-auto relative z-50', {
+        'py-8': !isHeader,
+        'py-0': isHeader,
+      })}
+      ref={searchBarRef}
+    >
+      <div className='relative'>
+        <div className='glass rounded-2xl shadow-[0_8px_40px_-12px_rgba(0,0,0,0.6)] transition-colors focus-within:border-amber-400/40'>
+          <div className='flex flex-col gap-2 p-1.5 sm:flex-row sm:items-center'>
+            <div className='flex flex-1 items-center relative min-w-0'>
+              <SearchBarFilter />
+              <Search className='ml-3 h-4 w-4 flex-shrink-0 text-gray-500' />
+              <input
+                className='bg-transparent flex-1 h-11 min-w-0 outline-none px-3 text-white placeholder:text-gray-500'
+                onChange={e => setSearchQuery(e.target.value)}
+                onClick={() => setIsSearchMenuOpen(true)}
+                onFocus={() => setIsSearchMenuOpen(true)}
+                placeholder={getPlaceholder()}
+                value={searchQuery}
+                aria-label='Search'
+              />
+            </div>
+            <button
+              onClick={handleSearch}
+              className='focus-ring bg-amber-400 hover:bg-amber-300 h-11 px-6 rounded-xl text-ink font-semibold transition-colors duration-200 flex items-center justify-center gap-2'
+            >
+              Search
+            </button>
           </div>
 
-          {/* Selections Display Area */}
-          {selections.length > 0 && (
-            <div className='bg-white/95 backdrop-blur-sm border border-gray-200 rounded-b-lg p-3 shadow-sm'>
-              <div className='flex items-center justify-between gap-3 mb-2'>
-                <span className='text-sm font-medium text-gray-700'>
-                  Selected {selections.length === 1 ? 'item' : 'items'}:
-                </span>
-                <button
-                  onClick={() => {
-                    clearSearchState();
-                    closeSearchMenu();
-                  }}
-                  className='text-sm text-gray-500 hover:text-gray-700 transition-colors'
-                >
-                  Clear all
-                </button>
-              </div>
-              <div className='flex flex-wrap gap-2'>
-                <SearchBarChips />
-              </div>
+          {hasSelections && (
+            <div className='flex flex-wrap items-center gap-2 border-t border-white/10 px-3 py-2.5'>
+              <SearchBarChips />
+              <button
+                onClick={() => {
+                  clearSearchState();
+                  closeSearchMenu();
+                }}
+                className='focus-ring ml-auto rounded text-xs text-gray-400 transition-colors hover:text-white'
+              >
+                Clear all
+              </button>
             </div>
           )}
         </div>
 
-        <button
-          onClick={handleSearch}
-          className={classNames(
-            'bg-yellow-400 hover:bg-yellow-500 px-4 rounded-lg text-black font-medium transition-colors duration-200 flex justify-center items-center gap-2 text-center h-12',
-            // {
-            //   'lg:h-auto lg:justify-start': !isHeader,
-            // },
-          )}
-        >
-          <Search className='h-4 w-4' />
-          Search
-        </button>
+        {isSearchMenuOpen && !isSearchTypeMenuOpen && <SearchBarMenu />}
       </div>
     </div>
   );

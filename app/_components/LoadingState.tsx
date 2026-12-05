@@ -6,10 +6,9 @@ type LoadingStateProps = {
 
 export function LoadingState({ message = 'Loading...' }: LoadingStateProps) {
   return (
-    <main className='min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white'>
-      <div className='container mx-auto px-4 py-16'>
-        <h1 className='text-5xl font-bold mb-8 text-center'>{message}</h1>
-      </div>
-    </main>
+    <div className='flex flex-col items-center justify-center gap-4 py-24 text-gray-400'>
+      <span className='h-8 w-8 animate-spin rounded-full border-2 border-white/10 border-t-amber-400' />
+      <p className='text-sm'>{message}</p>
+    </div>
   );
 }

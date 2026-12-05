@@ -9,7 +9,7 @@ export function CocktailGrid() {
   const { data, isLoading, error } = useCocktailData();
 
   if (isLoading) {
-    return <LoadingState />;
+    return <LoadingState message='Mixing up some favorites...' />;
   }
 
   if (error) {
@@ -17,18 +17,19 @@ export function CocktailGrid() {
   }
 
   return (
-    <div className='mb-8'>
-      <div className='mb-8'>
-        <h2 className='text-2xl font-semibold text-white'>Featured Drinks</h2>
-        <p className='mt-2 text-gray-300'>
-          Discover our handpicked selection of classic and contemporary cocktails
+    <section>
+      <div className='mb-6'>
+        <p className='eyebrow mb-2'>Tonight&apos;s pours</p>
+        <h2 className='font-display text-3xl text-white'>Featured Drinks</h2>
+        <p className='mt-2 text-gray-400'>
+          A handpicked selection of classic and contemporary cocktails
         </p>
       </div>
-      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6'>
+      <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5'>
         {data?.randomCocktails.map(cocktail => (
           <CocktailCard key={cocktail.idDrink} cocktail={cocktail} />
         ))}
       </div>
-    </div>
+    </section>
   );
 }

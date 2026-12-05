@@ -17,40 +17,35 @@ export function DrinkHero({
   difficulty,
 }: DrinkHeroProps) {
   return (
-    <div className='relative h-[35vh] md:h-[45vh] w-full overflow-hidden bg-gray-800'>
-      <div className='absolute inset-0 bg-gradient-to-t from-gray-900 via-gray-900/80 to-transparent z-10' />
-      <div className='absolute inset-0 flex items-center justify-center'>
-        <div className='relative w-full h-full max-w-4xl mx-auto'>
+    <section className='relative overflow-hidden'>
+      <img
+        src={imageUrl}
+        alt=''
+        aria-hidden
+        className='absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-3xl'
+      />
+      <div className='absolute inset-0 bg-gradient-to-b from-ink/40 via-ink/70 to-ink' />
+      <div className='container relative mx-auto max-w-6xl px-6 py-10 md:py-16'>
+        <div className='flex flex-col items-center gap-8 md:flex-row md:items-end md:gap-12'>
           <img
             src={imageUrl}
             alt={drinkName}
-            className='absolute inset-0 w-full h-full object-contain md:object-cover object-center'
-            style={{
-              objectPosition: 'center 30%',
-            }}
+            className='aspect-square w-56 flex-shrink-0 rounded-3xl object-cover shadow-[0_30px_80px_-20px_rgba(0,0,0,0.9)] ring-1 ring-white/10 md:w-72'
           />
-        </div>
-      </div>
-      <div className='absolute bottom-0 left-0 right-0 p-6 md:p-8 z-20 bg-gradient-to-t from-gray-900/95 via-gray-900/50 to-transparent'>
-        <div className='container mx-auto max-w-4xl'>
-          <h1 className='text-3xl md:text-4xl lg:text-5xl font-bold mb-2 text-white drop-shadow-lg'>
-            {drinkName}
-          </h1>
-          <div className='space-y-2'>
-            <div className='flex items-center gap-3'>
-              <span className='px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white border border-white/30'>
+          <div className='text-center md:pb-2 md:text-left'>
+            <p className='eyebrow mb-3'>{alcoholic}</p>
+            <h1 className='font-display text-4xl leading-[1.05] text-white md:text-6xl'>
+              {drinkName}
+            </h1>
+            <div className='mt-5 flex flex-wrap items-center justify-center gap-2 md:justify-start'>
+              <span className='glass rounded-full px-3 py-1 text-xs font-medium text-gray-200'>
                 {glassType}
               </span>
-              <span className='px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium text-white border border-white/30'>
-                {alcoholic}
-              </span>
-            </div>
-            <div>
               <DifficultyChip difficulty={difficulty} />
             </div>
           </div>
         </div>
       </div>
-    </div>
+    </section>
   );
 }

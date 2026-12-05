@@ -4,6 +4,7 @@ import { useMemo, useEffect } from 'react';
 import { useCocktailData } from '@/hooks/useCocktailData';
 import { useCocktailStore } from '@/store';
 import { Header } from '@/app/_components/Header';
+import { PageShell } from '@/app/_components/PageShell';
 import { DrinkRow } from './components/DrinkRow';
 import { LoadingState } from '@/app/_components/LoadingState';
 import { ErrorState } from '@/app/_components/ErrorState';
@@ -26,49 +27,58 @@ export default function DrinksPage() {
     setTotalResults(filteredAndSortedDrinks.length);
   }, [filteredAndSortedDrinks.length, setTotalResults]);
 
-  if (isLoading) {
-    return (
-      <main className='min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white'>
-        <Header />
-        <LoadingState message='Loading results...' />
-      </main>
-    );
-  }
+  const renderContent = () => {
+    if (isLoading) return <LoadingState message='Loading results...' />;
 
-  if (error) {
-    return (
-      <main className='min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white'>
-        <Header />
+    if (error) {
+      return (
         <ErrorState
           title='Error Loading Results'
           message='There was an error loading the search results. Please try again.'
         />
-      </main>
+      );
+    }
+
+    if (!activeSearch) {
+      return (
+        <EmptyMessage
+          title='Find your next drink'
+          message='Use the search bar above to get started.'
+        />
+      );
+    }
+
+    if (filteredAndSortedDrinks.length === 0) {
+      return (
+        <EmptyMessage
+          title='No matches'
+          message='Try removing a filter or searching for something else.'
+        />
+      );
+    }
+
+    return (
+      <div className='grid gap-3'>
+        {filteredAndSortedDrinks.map(drink => (
+          <DrinkRow key={drink.idDrink} drink={drink} />
+        ))}
+      </div>
     );
-  }
+  };
 
   return (
-    <main className='min-h-screen bg-gradient-to-b from-gray-900 to-gray-800 text-white'>
+    <PageShell>
       <Header />
-      <div className='container mx-auto px-4 py-8'>
-        {!activeSearch ? (
-          <div className='text-center text-gray-400'>
-            <p className='text-lg'>Use the search bar above to find drinks</p>
-          </div>
-        ) : filteredAndSortedDrinks.length === 0 ? (
-          <div className='text-center text-gray-400'>
-            <p className='text-lg'>No drinks found matching your search criteria</p>
-          </div>
-        ) : (
-          <div className='space-y-4'>
-            <div className='grid gap-4'>
-              {filteredAndSortedDrinks.map(drink => (
-                <DrinkRow key={drink.idDrink} drink={drink} />
-              ))}
-            </div>
-          </div>
-        )}
-      </div>
-    </main>
+      <div className='container mx-auto max-w-5xl px-4 py-8'>{renderContent()}</div>
+    </PageShell>
+  );
+}
+
+function EmptyMessage({ title, message }: { title: string; message: string }) {
+  return (
+    <div className='py-24 text-center'>
+      <h2 className='font-display text-3xl text-white'>{title}</h2>
+      <p className='mt-2 text-gray-400'>{message}</p>
+    </div>
   );
 }

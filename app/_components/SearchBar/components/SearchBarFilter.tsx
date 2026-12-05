@@ -2,24 +2,23 @@
 
 import { useEffect, useRef } from 'react';
 import classNames from 'classnames';
-import { ChevronDown, ChevronUp } from 'lucide-react';
+import { Check, ChevronDown } from 'lucide-react';
 
 import { useCocktailStore } from '@/store';
 import { SearchType } from '@/types/types';
+
+const searchTypeOptions: SearchType[] = ['All', 'Cocktail name', 'Glass types', 'Ingredients'];
 
 export function SearchBarFilter() {
   const searchBarFilterRef = useRef<HTMLDivElement>(null);
   const {
     isSearchTypeMenuOpen,
     searchType,
-    selections,
     setIsSearchTypeMenuOpen,
     setSearchType,
     setSearchQuery,
     setSelections,
   } = useCocktailStore();
-
-  const hasSelections = !!selections.length;
 
   const handleOptionClick = (newSearchType: SearchType) => {
     if (newSearchType !== searchType) {
@@ -45,65 +44,37 @@ export function SearchBarFilter() {
   }, []);
 
   return (
-    <div className='relative' ref={searchBarFilterRef}>
+    <div className='relative flex-shrink-0' ref={searchBarFilterRef}>
       <button
         onClick={() => setIsSearchTypeMenuOpen(!isSearchTypeMenuOpen)}
-        className={classNames(
-          'bg-gray-100 border border-gray-200 flex flex-col h-12 px-3  text-gray-700 text-sm w-40 justify-center',
-          {
-            'rounded-l-lg': !hasSelections,
-            'rounded-tl-lg': hasSelections,
-          },
-        )}
+        className='focus-ring flex h-11 w-36 flex-col justify-center rounded-xl bg-white/5 px-3 text-left text-sm text-white transition-colors hover:bg-white/10'
+        aria-expanded={isSearchTypeMenuOpen}
       >
-        <span className='flex text-xs'>Search by</span>
-        <div className='flex justify-between items-center'>
-          {searchType}
-          {isSearchTypeMenuOpen ? (
-            <ChevronUp className='h-4 w-4' />
-          ) : (
-            <ChevronDown className='h-4 w-4' />
-          )}
-        </div>
+        <span className='text-[10px] uppercase tracking-wider text-gray-500'>Search by</span>
+        <span className='flex items-center justify-between gap-1'>
+          <span className='truncate'>{searchType}</span>
+          <ChevronDown
+            className={classNames('h-4 w-4 flex-shrink-0 text-gray-400 transition-transform', {
+              'rotate-180': isSearchTypeMenuOpen,
+            })}
+          />
+        </span>
       </button>
       {isSearchTypeMenuOpen && (
-        <div className='absolute bg-white border p-1 rounded-lg shadow-lg w-full z-10'>
-          <button
-            onClick={() => handleOptionClick('All')}
-            className={classNames(
-              'hover:bg-gray-100 px-2 py-1.5 rounded text-left text-sm w-full',
-              { 'bg-gray-100': searchType === 'All' },
-            )}
-          >
-            All
-          </button>
-          <button
-            onClick={() => handleOptionClick('Cocktail name')}
-            className={classNames(
-              'hover:bg-gray-100 px-2 py-1.5 rounded text-left text-sm w-full',
-              { 'bg-gray-100': searchType === 'Cocktail name' },
-            )}
-          >
-            Cocktail name
-          </button>
-          <button
-            onClick={() => handleOptionClick('Glass types')}
-            className={classNames(
-              'hover:bg-gray-100 px-2 py-1.5 rounded text-left text-sm w-full',
-              { 'bg-gray-100': searchType === 'Glass types' },
-            )}
-          >
-            Glass types
-          </button>
-          <button
-            onClick={() => handleOptionClick('Ingredients')}
-            className={classNames(
-              'hover:bg-gray-100 px-2 py-1.5 rounded text-left text-sm w-full',
-              { 'bg-gray-100': searchType === 'Ingredients' },
-            )}
-          >
-            Ingredients
-          </button>
+        <div className='absolute left-0 top-full z-50 mt-2 w-48 rounded-xl border border-white/10 bg-ink-800/95 p-1 shadow-2xl backdrop-blur-xl'>
+          {searchTypeOptions.map(option => (
+            <button
+              key={option}
+              onClick={() => handleOptionClick(option)}
+              className={classNames(
+                'flex w-full items-center justify-between rounded-lg px-3 py-2 text-left text-sm transition-colors hover:bg-white/5',
+                searchType === option ? 'text-amber-300' : 'text-gray-200',
+              )}
+            >
+              {option}
+              {searchType === option && <Check className='h-4 w-4' />}
+            </button>
+          ))}
         </div>
       )}
     </div>

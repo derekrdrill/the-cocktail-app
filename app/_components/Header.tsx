@@ -1,17 +1,24 @@
 'use client';
 
 import Link from 'next/link';
+import classNames from 'classnames';
 import { usePathname } from 'next/navigation';
 import { NeonTitle } from './NeonTitle';
 import { SearchBar } from './SearchBar';
 import { SortBar } from './SortBar';
+import { DirectoryLink } from './DirectoryLink';
 import { useEffect, useState } from 'react';
 import { useCocktailStore } from '@/store';
 
-export function Header() {
+type HeaderProps = {
+  showSearch?: boolean;
+};
+
+export function Header({ showSearch = true }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const pathname = usePathname();
   const isResultsPage = pathname === '/drinks';
+  const isDirectoryPage = pathname === '/drinks/directory';
   const { totalResults, activeSearch } = useCocktailStore();
 
   useEffect(() => {
@@ -25,41 +32,51 @@ export function Header() {
 
   return (
     <header
-      className={`sticky top-0 z-50 bg-gray-900 backdrop-blur-sm border-b border-white/10 transition-all duration-200 ${
-        isScrolled ? 'py-2' : 'py-4'
-      }`}
+      className={classNames(
+        'sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300',
+        isScrolled ? 'border-white/10 bg-ink/85 py-3' : 'border-transparent bg-ink/60 py-5',
+      )}
     >
       <div className='container mx-auto max-w-[2000px] px-4 lg:px-8'>
-        <div className='flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-6'>
-          <div className='flex-shrink-0 w-full lg:w-auto'>
-            <Link
-              href='/'
-              className='hover:opacity-80 transition-opacity duration-200 block text-center lg:text-left'
-            >
+        <div className='flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8'>
+          <div className='flex flex-shrink-0 items-center justify-between gap-4'>
+            <Link href='/' className='focus-ring block rounded transition-opacity hover:opacity-80'>
               <NeonTitle
                 size='sm'
-                className={`!mb-0 transition-all duration-200 ${
-                  isScrolled ? 'scale-90' : 'scale-100'
-                }`}
+                className={classNames('!mb-0 origin-left transition-transform duration-300', {
+                  'scale-90': isScrolled,
+                })}
               />
             </Link>
-          </div>
-          <div className='w-full lg:w-auto lg:flex-1 lg:max-w-4xl lg:ml-auto'>
-            <SearchBar isHeader />
-            {isResultsPage && (
-              <div className='border-t border-white/10 flex items-center gap-4 mt-2 pt-4'>
-                <div className='flex items-center justify-between gap-4 w-full'>
-                  {activeSearch && totalResults > 0 && (
-                    <div className='text-sm text-gray-400 whitespace-nowrap'>
-                      Found {totalResults} {totalResults === 1 ? 'drink' : 'drinks'}
-                    </div>
-                  )}
-                  <SortBar />
-                </div>
-              </div>
+            {!isDirectoryPage && (
+              <DirectoryLink variant='compact' className='lg:hidden' showIcon={false} />
             )}
           </div>
+          {showSearch && (
+            <div className='w-full lg:max-w-3xl lg:flex-1'>
+              <SearchBar isHeader />
+            </div>
+          )}
+          {!isDirectoryPage && (
+            <DirectoryLink
+              variant='gradient'
+              className='hidden !px-4 !py-2 !text-sm lg:inline-flex'
+            />
+          )}
         </div>
+        {isResultsPage && activeSearch && (
+          <div className='mt-4 flex items-center justify-between gap-4 border-t border-white/10 pt-3'>
+            <p className='text-sm text-gray-400'>
+              {totalResults > 0 && (
+                <>
+                  <span className='font-medium text-white'>{totalResults}</span>{' '}
+                  {totalResults === 1 ? 'drink' : 'drinks'}
+                </>
+              )}
+            </p>
+            <SortBar />
+          </div>
+        )}
       </div>
     </header>
   );
