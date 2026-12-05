@@ -18,8 +18,10 @@ export default function Home() {
           <AnimatedMartiniPatternMobile />
         </div>
         <div className='container relative mx-auto max-w-[2000px] px-6 pt-20 pb-4 text-center lg:px-8'>
-          <NeonTitle className='text-4xl sm:text-5xl' />
-          <p className='mt-5 text-lg text-gray-400'>What can I get for you?</p>
+          <NeonTitle className='text-6xl sm:text-8xl' />
+          <p className='mt-4 font-display text-xl italic text-gray-300 sm:text-2xl'>
+            What can I get for you?
+          </p>
         </div>
       </section>
       <div className='container mx-auto max-w-[2000px] px-6 lg:px-8'>

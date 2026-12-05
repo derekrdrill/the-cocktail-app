@@ -5,14 +5,12 @@ type NeonTitleProps = {
 
 export function NeonTitle({ size = 'lg', className = '' }: NeonTitleProps) {
   const sizeClasses = {
-    sm: 'text-2xl',
-    md: 'text-4xl',
-    lg: 'text-5xl',
+    sm: 'text-4xl',
+    md: 'text-6xl',
+    lg: 'text-7xl',
   };
 
   return (
-    <h1 className={`font-bold neon-font neon-glow ${sizeClasses[size]} ${className}`}>
-      Cocktail Finder
-    </h1>
+    <h1 className={`neon-font neon-glow ${sizeClasses[size]} ${className}`}>Cocktail Finder</h1>
   );
 }
