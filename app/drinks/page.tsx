@@ -58,7 +58,7 @@ export default function DrinksPage() {
     }
 
     return (
-      <div className='grid gap-3'>
+      <div className='grid grid-cols-1 gap-3'>
         {filteredAndSortedDrinks.map(drink => (
           <DrinkRow key={drink.idDrink} drink={drink} />
         ))}
@@ -69,7 +69,7 @@ export default function DrinksPage() {
   return (
     <PageShell>
       <Header />
-      <div className='container mx-auto max-w-5xl px-4 py-8'>{renderContent()}</div>
+      <div className='container mx-auto max-w-5xl px-4 py-5 sm:py-8'>{renderContent()}</div>
     </PageShell>
   );
 }

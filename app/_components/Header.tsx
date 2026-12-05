@@ -33,7 +33,7 @@ export function Header({ showSearch = true }: HeaderProps) {
   return (
     <header
       className={classNames(
-        'sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-300',
+        'relative top-0 z-50 border-b backdrop-blur-xl transition-all duration-300 lg:sticky',
         isScrolled ? 'border-white/10 bg-ink/85 py-3' : 'border-transparent bg-ink/60 py-5',
       )}
     >
@@ -66,7 +66,7 @@ export function Header({ showSearch = true }: HeaderProps) {
         </div>
         {isResultsPage && activeSearch && (
           <div className='mt-4 flex items-center justify-between gap-4 border-t border-white/10 pt-3'>
-            <p className='text-sm text-gray-400'>
+            <p className='flex-shrink-0 text-sm text-gray-400'>
               {totalResults > 0 && (
                 <>
                   <span className='font-medium text-white'>{totalResults}</span>{' '}

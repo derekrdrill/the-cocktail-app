@@ -21,7 +21,7 @@ export function DrinkRow({ drink }: DrinkRowProps) {
   return (
     <Link
       href={`/drink/${drink.strDrink.replaceAll(' ', '-')}`}
-      className='focus-ring glass glass-hover group block w-full rounded-2xl'
+      className='focus-ring glass glass-hover group block w-full min-w-0 rounded-2xl'
     >
       <div className='flex items-center gap-4 p-3 sm:gap-6 sm:p-4'>
         <div className='relative h-20 w-20 flex-shrink-0 overflow-hidden rounded-xl sm:h-28 sm:w-28'>
@@ -36,7 +36,7 @@ export function DrinkRow({ drink }: DrinkRowProps) {
         <div className='min-w-0 flex-grow space-y-2 sm:space-y-3'>
           <div>
             <div className='flex flex-wrap items-center gap-x-3 gap-y-1'>
-              <h2 className='break-words font-display text-xl text-white sm:text-2xl'>
+              <h2 className='min-w-0 break-words font-display text-xl text-white sm:text-2xl'>
                 {drink.strDrink}
               </h2>
               <DifficultyChip difficulty={drink.difficulty} />

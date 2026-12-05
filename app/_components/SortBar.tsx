@@ -17,13 +17,14 @@ export function SortBar() {
   if (!activeSearch) return null;
 
   return (
-    <label className='flex items-center gap-3'>
+    <label className='flex min-w-0 items-center gap-3'>
       <span className='hidden text-sm text-gray-400 sm:inline'>Sort by</span>
-      <span className='relative'>
+      <span className='relative min-w-0'>
         <select
           value={sortOption}
           onChange={e => setSortOption(e.target.value as SortOption)}
-          className='focus-ring glass glass-hover cursor-pointer appearance-none rounded-full py-1.5 pl-4 pr-9 text-sm text-white'
+          aria-label='Sort by'
+          className='focus-ring glass glass-hover w-full max-w-full cursor-pointer appearance-none truncate rounded-full py-2 pl-4 pr-9 text-base text-white sm:py-1.5 sm:text-sm'
         >
           {sortOptions.map(option => (
             <option key={option.value} value={option.value} className='bg-ink-800'>

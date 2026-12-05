@@ -111,14 +111,14 @@ export function SearchBar({ isHeader }: SearchBarProps) {
           </div>
 
           {hasSelections && (
-            <div className='flex flex-wrap items-center gap-2 border-t border-white/10 px-3 py-2.5'>
+            <div className='relative flex flex-wrap items-center gap-2 border-t border-white/10 px-3 py-2.5 sm:static'>
               <SearchBarChips />
               <button
                 onClick={() => {
                   clearSearchState();
                   closeSearchMenu();
                 }}
-                className='focus-ring ml-auto rounded text-xs text-gray-400 transition-colors hover:text-white'
+                className='focus-ring ml-auto flex-shrink-0 rounded px-1 py-1.5 text-sm text-gray-400 transition-colors hover:text-white sm:py-0 sm:text-xs'
               >
                 Clear all
               </button>
